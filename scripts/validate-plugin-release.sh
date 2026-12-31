@@ -24,7 +24,7 @@ assert len(marketplace["plugins"]) == 1
 assert marketplace["plugins"][0]["name"] == manifest["name"] == "csa"
 assert source == expected, (source, expected)
 assert manifest["defaultEnabled"] is False
-assert manifest["repository"] == "https://github.com/nabooai/coding-session-analyzer"
+assert manifest["repository"] == "https://github.com/NAVNAV221/coding-session-analyzer"
 code = (root / "csa-plugin/scripts/csa.py").read_text()
 version = re.search(r'^VERSION = "([^"]+)"$', code, re.M).group(1)
 assert manifest["version"] == version

@@ -21,10 +21,12 @@ PRIVATE = {
     "095c2bb2889cab1c6cc3ae8b65e2987d2ad86c7cde35881953bee25dd57f6de1",
     "09850d92cdb8fae15b71dce59c869dcdacb0dbfb27afdae5c729ff3503e7bd25",
     "0f367f46dc4cea7aa9659e4df557cf0d10284ce7306ae4d8bec79c18bc19396e",
+    "13f1a6081cae256fe5571798704fc6892832b7d423d4f63df4a87d57a834fe0a",
     "19fdae560ec445e89bf1379cd4b4d06e6024b8e12bb7ddbbf293f892596bbae5",
     "2587ecc82db5f9a931ef8e2316b20f103f107225fa267ec469fcf1c86a677baf",
     "308c41fa2f1e329e8213880c0b5d5cee16e659e05c6be117ae40dc021291d53e",
     "36c3a78408c6f1c325b1b9b08177525f64c88d01068a1926d64a8c89f8c90927",
+    "37e39f2529afecfda3b094757d34751bd2f7e95e191c4e1195c6b97da4c99061",
     "458bf7845b2b9d029428a4afabfb1e691b21faa0ef75d1f8e59e1f025f978458",
     "4c7a4ee17f3d12c2b4f06a432fc59178e2d66308696645703c0d0ecd56074bad",
     "4e1606d42be268a42a6a88d44814b8474135e6b2ebff654495b5158903b87210",
@@ -41,6 +43,8 @@ PRIVATE = {
     "78f0d3a83755a5319726709e256865efb3cd195f1dfbcf0f14c515de3253a1db",
     "84edd85363cd5edb6b506cd4f7b6b596297193717f04b7d726ddcac3d236180a",
     "858cd2738beae5ee00e8179f86f4b59c55eb7e24e83b6302173eff342f241944",
+    "8a4ce7b3c4a3d16ac336a9ee40d40aef084a41cdf84399d93e682d0e48914bfa",
+    "8bda84db01ca93538f9e55da59ac8289a78121a44dbf16b4a002ea7b0e8f028c",
     "954adfa4d922fa301b7cb094dcdfaa4dd12fdf957e93b59a2fedc323b418c004",
     "97da0d57c8f8e9025d5c55b7d484e50aaccd2d284b8ff8afddab45627cb58331",
     "99cb0d293f888387349a76e7e347122244b4766f28ec11765b9569d06f48a983",
@@ -112,8 +116,9 @@ def _tracked():
                           check=True).stdout.split("\0")
 
 
-def test_the_public_org_name_is_not_private():
-    assert _sha("nabooai") not in PRIVATE
+def test_the_public_owner_name_is_not_private():
+    assert _sha("NAVNAV221") not in PRIVATE
+    assert _sha("navnav221") not in PRIVATE
 
 
 def test_the_guard_catches_a_planted_name():

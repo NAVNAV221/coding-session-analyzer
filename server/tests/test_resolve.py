@@ -87,8 +87,8 @@ def test_pr_links_evidence_collision_miss_and_merge(con):
     assert "No session here recorded creating PR #999" in card, card
     assert "PR #3" not in cards(con, [], "what did we decide in standup #3?")   # no PR intent -> no bogus miss line
     # wrong-repo URL: never silently substitute — warn that the ASKED repo has no evidence
-    card = cards(con, ["PR-322"], "summarize https://github.com/nabooai/coding-session-analyzer/pull/322")
-    assert "NO pr-link evidence for that repo" in card and "nabooai/coding-session-analyzer#322" in card, card
+    card = cards(con, ["PR-322"], "summarize https://github.com/NAVNAV221/coding-session-analyzer/pull/322")
+    assert "NO pr-link evidence for that repo" in card and "NAVNAV221/coding-session-analyzer#322" in card, card
     # merge question: state merge status outright — including the honest negative
     card = cards(con, ["PR-322"], "did anyone merge PR 322?")
     assert "no merge recorded in these sessions" in card, card

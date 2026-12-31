@@ -1,7 +1,7 @@
 # Security
 
 Report vulnerabilities privately using GitHub private vulnerability reporting once the repository is public.
-Until then, use the private contact channel listed in the repository [`SECURITY.md`](https://github.com/nabooai/coding-session-analyzer/blob/master/SECURITY.md).
+Until then, use the private contact channel listed in the repository [`SECURITY.md`](https://github.com/NAVNAV221/coding-session-analyzer/blob/master/SECURITY.md).
 
 Do not open a public issue containing a credential, exploit details, private hostname, client name, transcript,
 or corpus sample.

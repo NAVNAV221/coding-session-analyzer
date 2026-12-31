@@ -70,7 +70,7 @@ past a broken step or fabricate success.** Use the ponytail rule: the documented
 
 **Steps:**
 1. Install the binary:
-   - Homebrew: `brew tap csa/csa https://github.com/nabooai/coding-session-analyzer && brew install csa-client`.
+   - Homebrew: `brew tap csa/csa https://github.com/NAVNAV221/coding-session-analyzer && brew install csa-client`.
    - If brew is unavailable or fails, fall back to the direct-download/build path in `client/README.md` §1.
    - Confirm: `csa-client --version` (or `csa-client help`) runs.
 2. Configure noninteractively (fill server/token; ask for an `--only` allowlist glob, default to a

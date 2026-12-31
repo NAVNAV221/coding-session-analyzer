@@ -17,7 +17,7 @@ The CSA server: one Python process per role, all from this directory.
 | `tests/` | pytest. `test_migrations.py` pins the schema, `test_no_raw_sql.py` the ORM carve-outs, `test_apiserver.py` the routes and gates. |
 | `e2e/` | The end-to-end harnesses, one entrypoint `e2e/run.sh [name]`. [`e2e/README.md`](e2e/README.md) says what each proves and needs. |
 | `rehearse_tenancy.py` | A migration rehearsal that boots the real server over HTTP against a scratch box. The pattern for any scratch-server script. |
-| `docker-compose.*.yml`, `Dockerfile` | The images. A plain `docker build` has no Claude Code and is published as `csa-server-slim`; `--target with-claude-code` adds it and is what prod pulls, `ghcr.io/nabooai/csa-server:lab-<sha>`. Any build for prod needs that target. `ui/dist` is bind-mounted, never in the image. |
+| `docker-compose.*.yml`, `Dockerfile` | The images. A plain `docker build` has no Claude Code and is published as `csa-server-slim`; `--target with-claude-code` adds it and is what prod pulls, `ghcr.io/navnav221/csa-server:lab-<sha>`. Any build for prod needs that target. `ui/dist` is bind-mounted, never in the image. |
 
 ## Run it
 

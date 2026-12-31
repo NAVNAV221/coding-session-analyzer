@@ -2,7 +2,7 @@
 # Guided CSA server installer. POSIX sh, safe to run again in the same install directory.
 set -eu
 
-REPO_RAW=${CSA_INSTALL_REPO_RAW:-https://raw.githubusercontent.com/nabooai/coding-session-analyzer/master/server}
+REPO_RAW=${CSA_INSTALL_REPO_RAW:-https://raw.githubusercontent.com/NAVNAV221/coding-session-analyzer/master/server}
 INSTALL_DIR=${CSA_INSTALL_DIR:-$HOME/csa-server}
 SOURCE_DIR=${CSA_INSTALL_SOURCE_DIR:-}
 INPUT=${CSA_INSTALL_INPUT:-/dev/tty}
@@ -143,7 +143,7 @@ start() {
     [ -z "$link" ] || say "$link"
     say "Browser: $public_url"
     say "Connect Claude Code with the readable plugin (installed disabled):"
-    say "  claude plugin marketplace add nabooai/coding-session-analyzer#plugin-v0.2.0 --sparse .claude-plugin csa-plugin"
+    say "  claude plugin marketplace add NAVNAV221/coding-session-analyzer#plugin-v0.2.0 --sparse .claude-plugin csa-plugin"
     say "  claude plugin install csa@csa"
     say "  claude plugin enable csa@csa"
     say "Then run in Claude Code: /csa:connect $public_url"

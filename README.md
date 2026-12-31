@@ -8,19 +8,19 @@
 Your team's finished coding sessions become searchable, evidence-backed facts, recalled into the next session.</p>
 
 <p align="center">
-  <a href="https://github.com/nabooai/coding-session-analyzer/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/nabooai/coding-session-analyzer/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/NAVNAV221/coding-session-analyzer/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/NAVNAV221/coding-session-analyzer/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
-  <a href="https://github.com/nabooai/coding-session-analyzer/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/nabooai/coding-session-analyzer"></a>
-  <a href="https://nabooai.github.io/coding-session-analyzer/"><img alt="Docs" src="https://img.shields.io/badge/docs-read-informational"></a>
+  <a href="https://github.com/NAVNAV221/coding-session-analyzer/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/NAVNAV221/coding-session-analyzer"></a>
+  <a href="https://navnav221.github.io/coding-session-analyzer/"><img alt="Docs" src="https://img.shields.io/badge/docs-read-informational"></a>
   <a href="#self-hosted-and-private"><img alt="Self-hosted" src="https://img.shields.io/badge/self--hosted-yes-success"></a>
 </p>
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> ·
-  <a href="https://nabooai.github.io/coding-session-analyzer/">Docs</a> ·
+  <a href="https://navnav221.github.io/coding-session-analyzer/">Docs</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
-  <a href="https://github.com/nabooai/coding-session-analyzer/blob/master/SECURITY.md">Security</a> ·
-  <a href="https://github.com/nabooai/coding-session-analyzer/issues">Issues</a>
+  <a href="https://github.com/NAVNAV221/coding-session-analyzer/blob/master/SECURITY.md">Security</a> ·
+  <a href="https://github.com/NAVNAV221/coding-session-analyzer/issues">Issues</a>
 </p>
 
 <p align="center">
@@ -60,14 +60,14 @@ API key when you want extraction to run.
 CSA and prints a sign-in link. It is safe to rerun.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/nabooai/coding-session-analyzer/master/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/NAVNAV221/coding-session-analyzer/master/install.sh | sh
 ```
 
 **2. Connect Claude Code.** Run the three commands the installer prints (the plugin installs disabled, so you can
 read it first), then in Claude Code run `/csa:connect http://localhost:8766` and click **Authorize**.
 
 ```sh
-claude plugin marketplace add nabooai/coding-session-analyzer#plugin-v0.2.0 --sparse .claude-plugin csa-plugin
+claude plugin marketplace add NAVNAV221/coding-session-analyzer#plugin-v0.2.0 --sparse .claude-plugin csa-plugin
 claude plugin install csa@csa
 claude plugin enable csa@csa
 ```
@@ -78,7 +78,7 @@ an exact word from it.
 Rather have Claude do it? Paste this into Claude Code:
 
 ```text
-Install CSA by following https://github.com/nabooai/coding-session-analyzer/blob/master/INSTALL.md.
+Install CSA by following https://github.com/NAVNAV221/coding-session-analyzer/blob/master/INSTALL.md.
 Use the "server + Claude Code plugin" path. Explain each command before running it. Ask before using my
 model credentials, uploading existing sessions, changing project-sharing scope, or enabling automatic sharing.
 ```
@@ -153,7 +153,7 @@ better handling of facts that later turn out to be superseded
 
 [Quickstart](docs/quickstart.md) · [Install the server](docs/public-release/install-server.md) ·
 [Single sign-on](docs/sso.md) · [Administer workspaces](docs/public-release/org-admin.md) ·
-[Ask API](docs/ask-api.md) · [Contributing](CONTRIBUTING.md) · [Security policy](https://github.com/nabooai/coding-session-analyzer/blob/master/SECURITY.md)
+[Ask API](docs/ask-api.md) · [Contributing](CONTRIBUTING.md) · [Security policy](https://github.com/NAVNAV221/coding-session-analyzer/blob/master/SECURITY.md)
 
 ## License
 

@@ -40,7 +40,7 @@ non-master commit, an existing tag, a version mismatch, a symlink or a compiled 
 source archive checks pass.
 
 ```bash
-claude plugin marketplace add nabooai/coding-session-analyzer#plugin-v0.2.0 --sparse .claude-plugin csa-plugin
+claude plugin marketplace add NAVNAV221/coding-session-analyzer#plugin-v0.2.0 --sparse .claude-plugin csa-plugin
 claude plugin install csa@csa                 # installs disabled
 claude plugin list --json                     # installPath is where the code landed
 diff -r "<installPath>" "<checkout at the tag>/csa-plugin"    # must print nothing
@@ -145,11 +145,11 @@ reached it removes everything and says the credential stays live until it idles 
 
 Nothing changes until you act: third-party marketplaces do not auto-update, and the manifest pins the version.
 Do not turn auto-update on for this one without reading what it would run. New versions are at
-[releases](https://github.com/nabooai/coding-session-analyzer/releases), and `/csa:status` prints yours.
+[releases](https://github.com/NAVNAV221/coding-session-analyzer/releases), and `/csa:status` prints yours.
 
 ```bash
 claude plugin marketplace remove csa
-claude plugin marketplace add nabooai/coding-session-analyzer#plugin-v<new> --sparse .claude-plugin csa-plugin
+claude plugin marketplace add NAVNAV221/coding-session-analyzer#plugin-v<new> --sparse .claude-plugin csa-plugin
 claude plugin install csa@csa       # a new directory: diff it against the tag again, then enable it if it is off
 ```
 

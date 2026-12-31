@@ -2,7 +2,7 @@
 
 One image, one pod, one volume. No external database.
 
-The chart installs `ghcr.io/nabooai/csa-server-slim`, a public image with no Claude Code. An API key or
+The chart installs `ghcr.io/navnav221/csa-server-slim`, a public image with no Claude Code. An API key or
 a provider on AI Models needs nothing else. AWS Bedrock, Google Vertex and subscription tokens need
 [an image you build](#build-the-image-yourself) with `--target with-claude-code`.
 
@@ -29,7 +29,7 @@ Chart: `server/helm/csa`. Same processes as `docker-compose.trial.yml`; the clus
 | Kubernetes | any 1.25+, Helm 3, a StorageClass with ReadWriteOnce, and Emissary/Ambassador or nginx. The pod passes the `restricted` Pod Security Standard |
 | TLS | a certificate for your host in a secret named `csa-tls`, or cert-manager (`tls.clusterIssuer`, nginx front door). A test cluster can use a self-signed one, see [handoff-quickstart.md](handoff-quickstart.md) |
 | Model endpoint | an Anthropic API key, an Anthropic-format gateway (`ANTHROPIC_BASE_URL` + `ANTHROPIC_API_KEY`), or neither yet: CSA starts without one and an admin adds a provider on AI Models (section 4) |
-| Image | `ghcr.io/nabooai/csa-server-slim:<version>` (the chart `csa-<version>.tgz`, attached to each `server-v<version>` GitHub release, pins it). Or [build it yourself](#build-the-image-yourself) |
+| Image | `ghcr.io/navnav221/csa-server-slim:<version>` (the chart `csa-<version>.tgz`, attached to each `server-v<version>` GitHub release, pins it). Or [build it yourself](#build-the-image-yourself) |
 | Sign-in | built-in email by default (the `workspace.adminEmail` admin link, no IdP), or an Okta OIDC app, see [sso-okta.md](sso-okta.md) |
 
 ### Build the image yourself
@@ -85,7 +85,7 @@ First check the tag, in seconds, from any machine with Docker (a failed pull oth
 surfaces only when `--wait` gives up):
 
 ```bash
-docker manifest inspect ghcr.io/nabooai/csa-server-slim:<version> >/dev/null && echo pull ok
+docker manifest inspect ghcr.io/navnav221/csa-server-slim:<version> >/dev/null && echo pull ok
 ```
 
 `manifest unknown` is the tag. Your own registry: the same command with its address, after `docker login`.
@@ -126,7 +126,7 @@ would otherwise rewrite to `/`.
 | `workspace.adminEmail` or `okta.*` | one of them | built-in sign-in for the first admin, or Okta ([sso-okta.md](sso-okta.md)). With neither, nobody can sign in |
 | `workspace.name`, `workspace.domain` | recommended | the workspace and the email domain that may sign in |
 | `image.tag` | chart directory only | a release's `.tgz` pins its image; the `server/helm/csa` directory has no version, so set it |
-| `image.repository` | `ghcr.io/nabooai/csa-server-slim` | [your own build](#build-the-image-yourself); Bedrock, Vertex and subscription tokens need one with Claude Code |
+| `image.repository` | `ghcr.io/navnav221/csa-server-slim` | [your own build](#build-the-image-yourself); Bedrock, Vertex and subscription tokens need one with Claude Code |
 | `imagePullSecrets` | `[ghcr]`, a secret a public image does not use | `[]` for a public image or one your nodes already pull; `[<secret>]` for a private registry |
 | `frontDoor` | `ambassador` | `nginx` (an Ingress of class `nginx.className`) or `none` (route `/` to port 8766 and `/mcp` to 58768 yourself) |
 | `tls.secretName`, `tls.clusterIssuer` | `csa-tls`, none | the certificate, or let cert-manager issue it (nginx) |
@@ -346,7 +346,7 @@ workspace. Revoke it from its row under Service Tokens.
 | Roll back | `helm upgrade` with the previous tag. Schema migrations are forward-only: restore the backup taken before the upgrade first |
 
 **Upgrading from a chart before the slim image.** The default `image.repository` is now
-`ghcr.io/nabooai/csa-server-slim`, which has no Claude Code. Values that name `image.repository` render
+`ghcr.io/navnav221/csa-server-slim`, which has no Claude Code. Values that name `image.repository` render
 exactly as before. Values that name only `image.tag` move to the slim package at the same tag: if a provider or
 the `csa-llm` Secret uses Bedrock, Vertex or a subscription token, set `image.repository` to an image with
 Claude Code first, or the queue parks with a sentence saying so.

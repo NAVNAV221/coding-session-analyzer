@@ -28,7 +28,7 @@
 # The published image has no Claude Code. Bedrock, Vertex and subscription tokens need one you build in a clone:
 # `docker build -f server/Dockerfile --target with-claude-code -t csa-server:with-claude-code .`, then
 # CSA_SERVER_IMAGE=csa-server:with-claude-code (docs/quickstart.md). With it, the credentials below run through the CLI.
-x-image: &image ${CSA_SERVER_IMAGE:-ghcr.io/nabooai/csa-server-slim:latest}
+x-image: &image ${CSA_SERVER_IMAGE:-ghcr.io/navnav221/csa-server-slim:latest}
 
 # The Claude credential etl (extraction, judging) and mcp (routing, synthesis) run on when Admin > AI Models
 # registers no provider. Set at most ONE in .env, or none and add a provider (Anthropic, OpenAI, Azure OpenAI;
