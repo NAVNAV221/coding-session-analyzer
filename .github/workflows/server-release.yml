@@ -2,8 +2,8 @@ name: Server release
 
 # Cut a PINNED, versioned server image release. Push a tag `server-vX.Y.Z` (e.g. server-v1.0.0) and this
 #   1. builds both multi-arch images (amd64 + arm64),
-#   2. pushes ghcr.io/nabooai/csa-server:X.Y.Z (the with-claude-code target, never public) and
-#      ghcr.io/nabooai/csa-server-slim:X.Y.Z (the default build, no Claude Code), each moving its :latest,
+#   2. pushes ghcr.io/navnav221/csa-server:X.Y.Z (the with-claude-code target, never public) and
+#      ghcr.io/navnav221/csa-server-slim:X.Y.Z (the default build, no Claude Code), each moving its :latest,
 #   3. creates a GitHub Release for the tag,
 #   4. attaches the offline bundle csa-onprem-X.Y.Z.tar.gz (the `bundle` job): per-arch tarballs of the SLIM image, the
 #      Caddy image the compose pins, the compose kit, the Helm chart csa-X.Y.Z.tgz and the docs, SHA256SUMS, an SPDX SBOM,
@@ -19,8 +19,8 @@ permissions:
   packages: write          # push to GHCR
 
 env:
-  IMAGE: ghcr.io/nabooai/csa-server
-  SLIM: ghcr.io/nabooai/csa-server-slim
+  IMAGE: ghcr.io/navnav221/csa-server
+  SLIM: ghcr.io/navnav221/csa-server-slim
 
 jobs:
   release:
@@ -128,7 +128,7 @@ jobs:
     env:
       V: ${{ needs.release.outputs.version }}
       B: /tmp/csa-onprem-${{ needs.release.outputs.version }}
-      IDENTITY_RE: ^https://github\.com/nabooai/coding-session-analyzer/\.github/workflows/server-release\.yml@refs/tags/server-v
+      IDENTITY_RE: ^https://github\.com/NAVNAV221/coding-session-analyzer/\.github/workflows/server-release\.yml@refs/tags/server-v
       OIDC_ISSUER: https://token.actions.githubusercontent.com
     steps:
       - uses: actions/checkout@v4

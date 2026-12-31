@@ -18,7 +18,7 @@ For an on-prem install behind your own TLS and identity provider, use
 | | |
 |---|---|
 | Docker | Engine 24+ with Compose v2.20+ (`docker compose version`). No `compose` subcommand? The standalone `docker-compose` v2 binary runs every command below the same way |
-| The image | `ghcr.io/nabooai/csa-server-slim`: public, the compose pulls it. Or `docker load` the offline bundle, or [build it from source](#build-the-image-from-source) |
+| The image | `ghcr.io/navnav221/csa-server-slim`: public, the compose pulls it. Or `docker load` the offline bundle, or [build it from source](#build-the-image-from-source) |
 | The kit | `server/docker-compose.trial.yml` (from the repo or the bundle) |
 | A model | an Anthropic API key. Or skip it now and add a provider on **AI Models** after step 2. [Which need Claude Code](#which-models-need-claude-code) |
 | Laptops | macOS or Linux with Claude Code |

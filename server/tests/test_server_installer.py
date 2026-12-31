@@ -58,7 +58,7 @@ def test_clean_install_writes_private_bootstrap_and_starts(tmp_path):
     assert (install / "compose.yaml").read_text() == (SERVER / "docker-compose.trial.yml").read_text()
     assert '"name":"Engineering"' in (install / "config/config.json").read_text()
     assert "Anthropic model test passed" in result.stdout
-    assert "claude plugin marketplace add nabooai/coding-session-analyzer#plugin-v0.2.0" in result.stdout
+    assert "claude plugin marketplace add NAVNAV221/coding-session-analyzer#plugin-v0.2.0" in result.stdout
     assert "/csa:connect http://localhost:8766" in result.stdout
     assert "compose up -d" in docker_log.read_text()
 

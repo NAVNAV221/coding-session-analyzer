@@ -25,8 +25,8 @@ permissions:
   packages: write          # push to GHCR with the built-in GITHUB_TOKEN — no PAT needed
 
 env:
-  IMAGE: ghcr.io/nabooai/csa-server
-  SLIM: ghcr.io/nabooai/csa-server-slim
+  IMAGE: ghcr.io/navnav221/csa-server
+  SLIM: ghcr.io/navnav221/csa-server-slim
 
 jobs:
   image:
@@ -37,11 +37,9 @@ jobs:
       - id: vars
         run: echo "short=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"   # lab-<sha> tag, matching the prod convention
 
-      # GHCR push auth. The private, user-owned `csa-server` package does NOT grant the ephemeral
-      # Actions GITHUB_TOKEN write access (that requires linking the repo under the package's "Manage
-      # Actions access"), so every push denied with `permission_denied: read_package` and CI failed for
-      # weeks. Prefer a GHCR_PAT secret (a fine-grained PAT with write:packages on this package) when
-      # present; fall back to GITHUB_TOKEN for the case where the package HAS been granted repo write.
+      # GHCR push auth. Prefer GHCR_PAT (a PAT with write:packages on these packages) when that
+      # secret is set on this repository; otherwise use the workflow GITHUB_TOKEN. After a transfer,
+      # confirm the packages exist under this owner and that Actions can write them.
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io

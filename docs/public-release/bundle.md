@@ -8,11 +8,11 @@ came from. The `bundle` job in `.github/workflows/server-release.yml` builds it.
 
 | Path | What | Covered by |
 |---|---|---|
-| `csa-server-slim-<version>-amd64.tar`, `csa-server-slim-<version>-arm64.tar` | the server image without Claude Code, the same one the release pushed to `ghcr.io/nabooai/csa-server-slim:<version>`, pulled back one platform at a time (`docker save` exports one platform). Loads as `csa-server-slim:<version>` | its own `.sigstore.json`; `SHA256SUMS` |
+| `csa-server-slim-<version>-amd64.tar`, `csa-server-slim-<version>-arm64.tar` | the server image without Claude Code, the same one the release pushed to `ghcr.io/navnav221/csa-server-slim:<version>`, pulled back one platform at a time (`docker save` exports one platform). Loads as `csa-server-slim:<version>` | its own `.sigstore.json`; `SHA256SUMS` |
 | `csa-server-slim-<version>-<arch>.tar.sigstore.json` | the Sigstore bundle for each image tarball: signature, signing certificate, transparency-log proof | |
 | `caddy-<caddy version>-amd64.tar`, `caddy-<caddy version>-arm64.tar` | the proxy image, saved from the digest `docker-compose.trial.yml` pins. Loads as `caddy:<caddy version>` | `SHA256SUMS` |
 | `docker-compose.bundle.yml` | a one-service override that points `proxy` at the loaded Caddy tag (why: under Load) | `SHA256SUMS` |
-| `csa-<version>.tgz` | the Helm chart, packaged with chart version and appVersion set to the release; `image.tag` defaults to that appVersion, so `helm install csa csa-<version>.tgz` pulls `ghcr.io/nabooai/csa-server-slim:<version>` (or the loaded `csa-server-slim:<version>` tarball with `image.repository=csa-server-slim`) | `SHA256SUMS` |
+| `csa-<version>.tgz` | the Helm chart, packaged with chart version and appVersion set to the release; `image.tag` defaults to that appVersion, so `helm install csa csa-<version>.tgz` pulls `ghcr.io/navnav221/csa-server-slim:<version>` (or the loaded `csa-server-slim:<version>` tarball with `image.repository=csa-server-slim`) | `SHA256SUMS` |
 | `docker-compose.trial.yml`, `Caddyfile`, `.env.example` | the compose kit | `SHA256SUMS` |
 | `install-server.md`, `install-client.md`, `egress.md`, `data-at-rest.md`, `bundle.md` | the two runbooks and the two security pages | `SHA256SUMS` |
 | `csa-server-slim-<version>-amd64.spdx.json` | the SBOM of the amd64 image: SPDX 2.3 JSON from syft | `SHA256SUMS` |
@@ -47,7 +47,7 @@ GitHub Actions workflow run itself, and the certificate names it. Verification n
 (`cosign version`); the `.sigstore.json` files are Sigstore's bundle format.
 
 ```bash
-IDENTITY='^https://github\.com/nabooai/coding-session-analyzer/\.github/workflows/server-release\.yml@refs/tags/server-v'
+IDENTITY='^https://github\.com/NAVNAV221/coding-session-analyzer/\.github/workflows/server-release\.yml@refs/tags/server-v'
 ISSUER=https://token.actions.githubusercontent.com
 ```
 
@@ -88,7 +88,7 @@ ISSUER=https://token.actions.githubusercontent.com
 
 The identity is what Fulcio writes into the certificate for a GitHub Actions run:
 `https://github.com/<owner>/<repo>/<workflow path>@<ref>`, here
-`https://github.com/nabooai/coding-session-analyzer/.github/workflows/server-release.yml@refs/tags/server-v<version>`.
+`https://github.com/NAVNAV221/coding-session-analyzer/.github/workflows/server-release.yml@refs/tags/server-v<version>`.
 The build verifies its own signatures with the same regexp before uploading anything. Keyless
 signing publishes that certificate to the public Rekor log, so the repository name, the workflow
 path and the tag are public record.
@@ -121,6 +121,6 @@ From here the runbook is `install-server.md`, §1 onwards. Upgrades and rollback
 
 ## Registry alternative
 
-The bundle's image tarballs are pulled from `ghcr.io/nabooai/csa-server-slim:<version>` (multi-arch),
+The bundle's image tarballs are pulled from `ghcr.io/navnav221/csa-server-slim:<version>` (multi-arch),
 so a box that may reach GHCR needs no bundle; `.env` then names that image and the compose pulls Caddy
 from Docker Hub by digest.

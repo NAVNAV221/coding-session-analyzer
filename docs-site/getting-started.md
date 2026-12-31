@@ -10,7 +10,7 @@
 ## Install the server
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/nabooai/coding-session-analyzer/master/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/NAVNAV221/coding-session-analyzer/master/install.sh | sh
 ```
 
 The installer checks prerequisites, asks for the workspace, administrator, public URL and model path,
@@ -20,13 +20,13 @@ instructions. It is safe to rerun and will not replace existing credentials, con
 To inspect the installer before running it:
 
 ```sh
-curl -fsSLo csa-install.sh https://raw.githubusercontent.com/nabooai/coding-session-analyzer/master/install.sh
+curl -fsSLo csa-install.sh https://raw.githubusercontent.com/NAVNAV221/coding-session-analyzer/master/install.sh
 less csa-install.sh
 sh csa-install.sh
 ```
 
 Use `http://localhost:8766` for a private local server. A network server must use trusted HTTPS.
-The deterministic, agent-friendly runbook is [`INSTALL.md`](https://github.com/nabooai/coding-session-analyzer/blob/master/INSTALL.md).
+The deterministic, agent-friendly runbook is [`INSTALL.md`](https://github.com/NAVNAV221/coding-session-analyzer/blob/master/INSTALL.md).
 
 ## Connect Claude Code
 

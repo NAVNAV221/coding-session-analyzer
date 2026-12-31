@@ -27,7 +27,7 @@ Read the [security note](#security-note-read-before-exposing-it) before you give
 | | |
 |---|---|
 | Chart | `csa-1.1.3.tgz` (its `image.tag` defaults to the release it came from) |
-| Registry token | a GitHub token with `read:packages` for `ghcr.io/nabooai/csa-server` |
+| Registry token | a GitHub token with `read:packages` for `ghcr.io/navnav221/csa-server` |
 | Version | release tag `server-v1.1.3`, image tag `1.1.3` |
 
 ## 1. Install

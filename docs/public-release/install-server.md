@@ -27,7 +27,7 @@ the model provider in depth, and releases. For a guided install run the `csa-ins
   on 443; nothing else. The identity provider never calls the box (the browser carries the redirect).
 - **A DNS name for the box** (the one in `CSA_PUBLIC_URL`) and, optionally, a certificate for it from
   your CA. Without one the proxy issues its own from an internal CA (§3a).
-- **The image.** Registry: `docker pull ghcr.io/nabooai/csa-server-slim:<version>`. Bundle:
+- **The image.** Registry: `docker pull ghcr.io/navnav221/csa-server-slim:<version>`. Bundle:
   `docker load -i csa-server-slim-<version>-<arch>.tar` prints `Loaded image: csa-server-slim:<version>`.
   Either way, set `CSA_SERVER_IMAGE` in `.env` to what you have. Or build it from the root of a checkout
   with `docker build -f server/Dockerfile -t csa-server:local .`. None of these include Claude Code; an API
@@ -460,7 +460,7 @@ set.
 
 A new version is a `server-v<version>` tag, released as `csa-onprem-<version>.tar.gz`
 (`docs/public-release/bundle.md`) on a machine that can reach GitHub, or as
-`ghcr.io/nabooai/csa-server-slim:<version>` on a box that may reach GHCR (see that page's "Registry
+`ghcr.io/navnav221/csa-server-slim:<version>` on a box that may reach GHCR (see that page's "Registry
 alternative"). Everything below assumes the offline bundle, since an on-prem box by definition has
 no route to either. Each step names its expected output; stop and read it before the next one. A box on
 a `with-claude-code` image rebuilds it at the new tag instead of loading the bundle's image.
@@ -478,7 +478,7 @@ a `with-claude-code` image rebuilds it at the new tag instead of loading the bun
    tar -xzf csa-onprem-<version>.tar.gz && cd csa-onprem-<version>
    sha256sum sigstore-trusted-root.json     # matches the trusted root you fetched on a connected machine
    sha256sum -c SHA256SUMS                  # every line: OK
-   IDENTITY='^https://github\.com/nabooai/coding-session-analyzer/\.github/workflows/server-release\.yml@refs/tags/server-v'
+   IDENTITY='^https://github\.com/NAVNAV221/coding-session-analyzer/\.github/workflows/server-release\.yml@refs/tags/server-v'
    ISSUER=https://token.actions.githubusercontent.com
    for f in SHA256SUMS csa-server-slim-<version>-<arch>.tar; do
      cosign verify-blob --bundle "$f.sigstore.json" --trusted-root sigstore-trusted-root.json \

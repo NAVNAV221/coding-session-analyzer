@@ -34,7 +34,7 @@ Other ways in:
 | how | command |
 |---|---|
 | Download by hand | the server's **Connect a machine** page lists every build with its SHA-256 |
-| Homebrew (macOS, Linux) | `brew tap csa/csa https://github.com/nabooai/coding-session-analyzer && brew install csa-client` |
+| Homebrew (macOS, Linux) | `brew tap csa/csa https://github.com/NAVNAV221/coding-session-analyzer && brew install csa-client` |
 | Windows | download `csa-client-windows-amd64.exe` from `<server>/latest/`, then run `csa-client.exe setup --server <url>` |
 | From source (Go 1.22+) | `cd client && go build -o csa-client .` |
 

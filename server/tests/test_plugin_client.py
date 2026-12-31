@@ -181,7 +181,7 @@ def test_the_policy_version_is_one_number_in_three_places():
 def test_the_version_in_code_is_the_manifests():
     manifest = json.loads((REPO / "csa-plugin" / ".claude-plugin" / "plugin.json").read_text())
     assert manifest["version"] == csa.VERSION
-    assert manifest["repository"] == "https://github.com/nabooai/coding-session-analyzer"
+    assert manifest["repository"] == "https://github.com/NAVNAV221/coding-session-analyzer"
 
 
 def test_the_marketplace_points_at_the_readable_plugin():

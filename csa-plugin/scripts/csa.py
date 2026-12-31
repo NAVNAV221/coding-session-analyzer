@@ -12,7 +12,7 @@ import sys
 import time
 
 VERSION = "0.2.0"
-RELEASES = "https://github.com/nabooai/coding-session-analyzer/releases"
+RELEASES = "https://github.com/NAVNAV221/coding-session-analyzer/releases"
 REQUIRED_POLICY = 2
 MAX_BODY = 32 * 1024 * 1024
 SWEEP_CHUNK = 10

@@ -1,7 +1,7 @@
 site_name: CSA Documentation
 site_description: Turn your team's AI coding sessions into shared, usable knowledge.
-repo_url: https://github.com/nabooai/coding-session-analyzer
-repo_name: nabooai/coding-session-analyzer
+repo_url: https://github.com/NAVNAV221/coding-session-analyzer
+repo_name: NAVNAV221/coding-session-analyzer
 edit_uri: edit/master/docs-site/
 docs_dir: docs-site
 strict: true

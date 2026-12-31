@@ -10,7 +10,7 @@
 host: ""                         # required: the URL people type is https://<host>; no scheme, no path
 
 image:
-  repository: ghcr.io/nabooai/csa-server-slim   # no Claude Code. Bedrock, Vertex and subscription tokens need an
+  repository: ghcr.io/navnav221/csa-server-slim   # no Claude Code. Bedrock, Vertex and subscription tokens need an
                                  # image you build with `--target with-claude-code` and push to your registry: name it here
   tag: ""                        # empty = the chart appVersion, i.e. the release this .tgz came from
   pullPolicy: IfNotPresent

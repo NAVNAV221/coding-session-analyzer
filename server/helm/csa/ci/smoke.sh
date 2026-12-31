@@ -49,7 +49,7 @@ has "$out/none.yaml" "claimName: csa-restored"
 helm package "$chart" --version 0.0.0-ci --app-version 0.0.0-ci --destination "$out" >/dev/null
 helm lint --strict "$out/csa-0.0.0-ci.tgz" --set host=csa.example.com >/dev/null
 helm template csa "$out/csa-0.0.0-ci.tgz" --set host=csa.example.com >"$out/packaged.yaml"
-has "$out/packaged.yaml" 'image: "ghcr.io/nabooai/csa-server-slim:0.0.0-ci"'
+has "$out/packaged.yaml" 'image: "ghcr.io/navnav221/csa-server-slim:0.0.0-ci"'
 helm template csa "$out/csa-0.0.0-ci.tgz" --set host=csa.example.com,image.repository=registry.example.com/csa-server,image.tag=mine >"$out/explicit.yaml"
 has "$out/explicit.yaml" 'image: "registry.example.com/csa-server:mine"'
 has "$out/explicit.yaml" 'name: ghcr'

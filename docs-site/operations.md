@@ -29,7 +29,7 @@ out of Git and container images.
 - Use organization-controlled provider credentials and identity settings.
 
 For SSO, backup, restore, upgrades, corporate CAs, and private egress, follow the repository's
-[on-prem runbook](https://github.com/nabooai/coding-session-analyzer/blob/master/docs/public-release/install-server.md).
+[on-prem runbook](https://github.com/NAVNAV221/coding-session-analyzer/blob/master/docs/public-release/install-server.md).
 
 ## Upgrade discipline
 

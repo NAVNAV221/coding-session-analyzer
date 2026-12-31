@@ -216,25 +216,25 @@ def test_a_packaged_chart_defaults_image_tag_to_its_app_version(tmp_path):
     tgz = tmp_path / "csa-9.9.9.tgz"
     rendered = _helm("template", "csa", str(tgz), "--set", "host=csa.example.com")
     assert rendered.returncode == 0, rendered.stderr
-    assert 'image: "ghcr.io/nabooai/csa-server-slim:9.9.9"' in rendered.stdout
+    assert 'image: "ghcr.io/navnav221/csa-server-slim:9.9.9"' in rendered.stdout
     pinned = _helm("template", "csa", str(tgz), "--set", "host=csa.example.com,image.tag=pinned")
-    assert 'image: "ghcr.io/nabooai/csa-server-slim:pinned"' in pinned.stdout
+    assert 'image: "ghcr.io/navnav221/csa-server-slim:pinned"' in pinned.stdout
     assert "csa-server-slim:9.9.9" not in pinned.stdout
 
 
 @needs_helm
 def test_a_helm_user_on_an_explicit_image_renders_what_they_rendered_before():
     explicit = _helm("template", "csa", str(_CHART), "--set",
-                     "host=csa.example.com,image.repository=ghcr.io/nabooai/csa-server,image.tag=lab-abc")
+                     "host=csa.example.com,image.repository=ghcr.io/navnav221/csa-server,image.tag=lab-abc")
     assert explicit.returncode == 0, explicit.stderr
-    assert 'image: "ghcr.io/nabooai/csa-server:lab-abc"' in explicit.stdout
+    assert 'image: "ghcr.io/navnav221/csa-server:lab-abc"' in explicit.stdout
     assert "csa-server-slim" not in explicit.stdout
     assert "imagePullSecrets:\n        - name: ghcr" in explicit.stdout, "their pull secret still applies"
 
 
 def test_the_compose_defaults_to_the_image_without_claude_code():
     compose = (_CHART.parents[1] / "docker-compose.trial.yml").read_text()
-    assert "${CSA_SERVER_IMAGE:-ghcr.io/nabooai/csa-server-slim:latest}" in compose
+    assert "${CSA_SERVER_IMAGE:-ghcr.io/navnav221/csa-server-slim:latest}" in compose
 
 
 def test_the_plain_build_is_the_stage_without_claude_code():
@@ -251,4 +251,4 @@ def test_an_unpackaged_chart_refuses_to_render_without_an_image_tag():
     assert "image.tag is required" in bare.stderr
     tagged = _helm("template", "csa", str(_CHART), "--set", "host=csa.example.com,image.tag=abc")
     assert tagged.returncode == 0, tagged.stderr
-    assert 'image: "ghcr.io/nabooai/csa-server-slim:abc"' in tagged.stdout
+    assert 'image: "ghcr.io/navnav221/csa-server-slim:abc"' in tagged.stdout

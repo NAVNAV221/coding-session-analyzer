@@ -27,13 +27,13 @@ Stop if either command fails. Do not install system software without the user's 
 Primary path:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/nabooai/coding-session-analyzer/master/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/NAVNAV221/coding-session-analyzer/master/install.sh | sh
 ```
 
 To review it first:
 
 ```sh
-curl -fsSLo csa-install.sh https://raw.githubusercontent.com/nabooai/coding-session-analyzer/master/install.sh
+curl -fsSLo csa-install.sh https://raw.githubusercontent.com/NAVNAV221/coding-session-analyzer/master/install.sh
 less csa-install.sh
 sh csa-install.sh
 ```
@@ -60,7 +60,7 @@ CSA keeps accepted sessions queued but cannot extract searchable facts yet.
 Use the exact commands printed by the installer:
 
 ```sh
-claude plugin marketplace add nabooai/coding-session-analyzer#plugin-v0.2.0 --sparse .claude-plugin csa-plugin
+claude plugin marketplace add NAVNAV221/coding-session-analyzer#plugin-v0.2.0 --sparse .claude-plugin csa-plugin
 claude plugin install csa@csa
 claude plugin enable csa@csa
 ```

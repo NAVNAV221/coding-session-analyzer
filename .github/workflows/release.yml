@@ -21,7 +21,7 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    # v0.2: this repo's run counter restarted at 1, and v0.1.<run> sorted below the private repo's v0.1.32.
+    # v0.2: this repo's run counter restarted at 1, and v0.1.<run> sorted below earlier v0.1.32 tags.
     env:
       VERSION: v0.2.${{ github.run_number }}
     defaults:
@@ -52,19 +52,17 @@ jobs:
       # Signed, verifiable build provenance for every artifact (runs on dry-run too).
       # subject-path is repo-root-relative — `uses:` steps ignore the `client` working-directory.
       - name: Attest build provenance
-        continue-on-error: true   # not available on user-owned private repos; keep non-blocking
+        continue-on-error: true   # keep non-blocking if attestations are unavailable on this account
         uses: actions/attest-build-provenance@v1
         with:
           subject-path: 'client/dist/*'
 
-      # Homebrew handoff. The release repo is PRIVATE, so a public `brew install` cannot
-      # download release assets anonymously, and no tap-write secret (a PAT with push access
-      # to a separate Homebrew-tap repo) is configured here. So instead of committing to a tap,
-      # we render the bumped formula stanza into the job summary and leave the tap commit as a
-      # documented MANUAL step. To automate later: add a `TAP_TOKEN` secret with write access
-      # to `<you>/homebrew-tap`, then in this step `git clone` the tap, drop this file at
-      # `Formula/csa-client.rb`, and `git commit && git push` with that token. Until the repo's
-      # releases are public (or the tap can auth), manual copy is the honest, working path.
+      # Homebrew handoff. No tap-write secret (a PAT with push access to a separate Homebrew-tap
+      # repo) is configured here. So instead of committing to a tap, we render the bumped formula
+      # stanza into the job summary and leave the tap commit as a documented MANUAL step. To
+      # automate later: add a `TAP_TOKEN` secret with write access to `<you>/homebrew-tap`, then
+      # in this step `git clone` the tap, drop this file at `Formula/csa-client.rb`, and
+      # `git commit && git push` with that token.
       - name: Homebrew formula stanza (job summary; manual tap handoff)
         env:
           REPO: ${{ github.repository }}
@@ -114,10 +112,9 @@ jobs:
             echo
             [ "$DRY_RUN" = "true" ] && echo "> DRY RUN: no release was cut, so these download URLs 404 until a real run publishes \`$VERSION\`."
             echo
-            echo "The release repo is **private**: a public \`brew install\` can't fetch release assets"
-            echo "anonymously, and no tap-write secret is set here, so committing to a Homebrew tap is a"
-            echo "**manual** step. Copy the stanza below into \`Formula/csa-client.rb\` in your tap repo"
-            echo "(\`brew tap <you>/tap && brew install csa-client\`):"
+            echo "No tap-write secret is set here, so committing to a Homebrew tap is a"
+            echo "**manual** step. Copy the stanza below into \`Formula/csa-client.rb\` in this repo"
+            echo "(\`brew tap csa/csa https://github.com/$REPO && brew install csa-client\`):"
             echo
             echo '```ruby'
             cat csa-client.rb
